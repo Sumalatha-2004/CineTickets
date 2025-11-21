@@ -1,0 +1,61 @@
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.register{
+    width: 500px;
+    margin: 80px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+label{
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+        
+.text{
+    margin-top: 20px;
+    text-align: center;
+}
+
+.button{
+    display: block;
+    margin: 20px auto;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    margin-top: 20px;
+    height: 40px;
+    width: 200px;
+    background-color: rgb(57, 92, 234);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: rgb(64, 64, 249);
+}
+
+h3{
+    text-align: center;
+    color: rgb(64, 64, 249);
+}
+
+.google{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+.google img {
+    width: 30px;
+    height: 30px;
+    margin-right: 6px;
+}
+

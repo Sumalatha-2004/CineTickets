@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %} 
+{% load static %}
+{% block content %}
+
+{% include 'partials/header.html' %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+
+        }
+        .container {
+            max-width: 400px;
+            margin-top: 40px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .heading {
+            font-size: 16px;
+            color: crimson;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        .subtle {
+            color: #555;
+            font-size: 14px;
+        }
+        .dotted-line {
+            border-top: 1px dotted #ccc;
+            margin: 10px 0;
+        }
+        .donation {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .donation .row {
+            align-items: center;
+        }
+        .donation span {
+            font-size: 14px;
+        }
+        .amount-payable {
+            background: #fff6d4;
+            font-weight: bold;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-align: right;
+        }
+        .link {
+            color: crimson;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .state {
+            font-size: 13px;
+            margin-top: 8px;
+            color: #444;
+        }
+        .state span {
+            color: crimson;
+        }
+        .button {
+    background-color: #d32f2f;  /* crimson/red color */
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+    background-color: #b71c1c;  
+    transform: scale(1.05);
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+    </style>
+
+    <div class="container">
+        <div class="heading">BOOKING SUMMARY</div>
+
+        <div class="row">
+             <div>Tickets</div>
+            <div>{{tickets}}</div>
+        </div>
+        
+
+        <div class="row">
+            <div>Convenience fees</div>
+            <div>{{convenience_fee}}</div>
+        </div>
+        <div class="dotted-line"></div>
+
+        <div class="row">
+            <div>Sub total</div>
+            <div>{{total_amount}}</div>
+        </div>
+        <div class ="row">
+            <strong>Total Amount</strong>
+            <div>{{sub_total}}</div>
+        </div>
+
+       
+        <div class="amount-payable">
+            <strong>Amount Payable:</strong> {{sub_total}}
+        </div><br><br>
+        <form action="{% url 'payment' booking.id %}" method="post">
+            {% csrf_token %}
+            <a href="#" style="text-decoration: none;"><center><button class="button">Proceed to pay</button></center></a>
+        </form>
+    </div>
+
+
+{% include 'partials/footer.html' %}
+{% endblock %}

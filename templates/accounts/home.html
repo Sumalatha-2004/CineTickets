@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'partials/messages.html' %}
+{% load crispy_forms_tags %} 
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+<div class="register">
+    <h3>Welcome to Movie Ticket Booking {{request.user}}</h3>
+    <a href="{% url 'logout' %}" style="text-decoration: none;"><button type="submit" class="button">Logout</button></a>
+</div>
+{% endblock %}
+

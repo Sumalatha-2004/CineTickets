@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% include 'partials/header.html' %}
+
+{% block content %}
+
+  <style>
+.order-card {
+
+  display: flex;
+  flex-direction: row; /* make items side-by-side */
+  align-items: flex-start;
+  background-color: #fff;
+  width: 630px;
+  margin: 30px auto;
+  border-radius: 10px;
+  padding: 20px;
+  gap: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.image-container {
+  flex-shrink: 0;
+}
+
+.card-img-top {
+  width: 200px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.details-container {
+  flex: 1;
+  margin-top: 30px;
+}
+
+.button {
+  background-color: #d32f2f;
+  color: white;
+  margin-top: 50px;
+  margin-left: -100px;
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn{
+  background-color: #13cacafa;
+  color: white;
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-bottom: 50px;
+}
+  </style>
+
+
+  <h2 style="text-align: center; font-weight: bold; color: #13cacafa;margin-top: 50px;">YOUR ORDERS</h2>
+
+{% for booking in bookings %}
+    <div class="order-card">
+  <div class="image-container">
+    <img src="{{ booking.showtime.movie.movie_image.url }}" class="card-img-top" alt="{{ booking.showtime.movie.title }}">
+  </div>
+  <div class="qrcode">
+<p><strong style="color: #13cacafa;">QR Code:</strong></p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=DummyQRCode-{{ booking.id }}" alt="QR Code" width="150" height="150">
+
+  </div>
+  <div class="details-container">
+    <p><strong style="color: #13cacafa;">Movie:</strong> {{ booking.showtime.movie.title }}</p>
+    <p><strong style="color: #13cacafa;">Seats:</strong>
+      {% for seat in booking.bookingseat_set.all %}
+        <span class="seat-info">{{ seat.seat.row }}{{ seat.seat.seat_number }} ({{ seat.seat.seat_type }}){% if not forloop.last %}, {% endif %}</span>
+      {% empty %}
+        <span class="no-seats">No seats booked.</span>
+      {% endfor %}
+    </p>
+    <p><strong style="color: #13cacafa;">Total Price:</strong> ₹{{ booking.total_amount }}</p>
+    <p><strong style="color: #13cacafa;">Status:</strong> {{ booking.status }}</p>
+    
+
+    <form method="post" action="{% url 'cancel_booking' booking.id %}">
+      {% csrf_token %}
+      <button type="submit" class="button" onclick="return confirm('Are you sure you want to cancel this booking?');">Cancel Ticket</button>
+    </form>
+  </div>
+</div>
+
+{% endfor %}
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="{% url 'display' %}" class="btn">Back to Movies</a>
+  </div>
+
+{% endblock %}
+
+{% include 'partials/footer.html' %}

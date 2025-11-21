@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'partials/messages.html' %}
+{% load crispy_forms_tags %}
+
+{% include 'partials/header.html' %}
+<link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+<style>
+    .otp-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .otp-box {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        text-align: center;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="register">
+<h2>Enter the OTP</h2>
+<form action="" method="post" style="text-align:center;">
+    {% csrf_token %}
+    <div class="otp-container">
+        {{ form.otp1 }}
+        {{ form.otp2 }}
+        {{ form.otp3 }}
+        {{ form.otp4 }}
+    </div>
+
+    <br>
+
+    <button type="submit" class="button">Verify OTP</button>
+    <p id="timer" style="text-align: center;">Resend OTP in <span id="countdown"> 60 </span> seconds</p>
+    <a href="{% url 'resendotp' en_uname %}"><button type="button" class="button" id="resend-btn" disabled >Resend OTP</button></a>
+</form>
+</div>
+
+    <script>
+        const inputs = document.querySelectorAll('.otp-box');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+    <script src="{% static 'js/accounts.js' %}"></script>
+{% include 'partials/footer.html' %}
+{% endblock %}

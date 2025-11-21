@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% include 'partials/messages.html' %}
+{% load crispy_forms_tags %} 
+{% load static %}
+{% block content %}
+
+{% include 'partials/header.html' %}
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.review-container {
+    width: 600px;
+    margin: 50px auto;
+        
+
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+#ratingValue {
+    font-size: 18px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    margin-bottom: 20px;
+}
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: rgb(57, 92, 234);
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    /* .submit-btn:hover {
+        background-color: #7575e5;
+    } */
+</style>
+
+<div class="review-container">
+    <h2>Leave a Review</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="rating">Rate the movie:</label>
+        <input type="range" id="rating" name="rating" min="1" max="10" value="5" oninput="updateRatingValue(this.value)">
+        <div id="ratingValue">Rating: 5</div>
+        <label for="review_text">Your Review:</label>
+        <textarea name="review_text" id="review_text" placeholder="Write your thoughts about the movie..."></textarea>
+        <button type="submit" class="submit-btn">Submit Review</button>
+    </form>
+</div>
+
+<script>
+    function updateRatingValue(val) {
+        document.getElementById('ratingValue').innerText = "Rating: " + val;
+    }
+</script>
+{% include 'partials/footer.html' %}
+{% endblock %}

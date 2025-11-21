@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %} 
+{% load static %}
+{% block content %}
+
+{% include 'partials/header.html' %}
+  <style>
+    body {
+      background: #ffe0e0;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+      display: inline-block;
+    }
+    .icon {
+      font-size: 80px;
+      color: red;
+    }
+    h1 {
+      color: #c62828;
+    }
+    p {
+      font-size: 18px;
+      color: #555;
+    }
+    .btn {
+      margin-top: 20px;
+      background: #c62828;
+      color: white;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    .btn:hover {
+      background: #8e0000;
+    }
+  </style>
+
+  <div class="container">
+    <div class="icon">❌</div>
+    <h1>Payment Failed</h1>
+    <p>Oops! Something went wrong while processing your payment.</p>
+    <a href="{% url 'payment' booking.id %}" class="btn">Try Again</a>
+  </div>
+{% include 'partials/footer.html' %}
+{% endblock %}

@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% load crispy_forms_tags %}
+{% block title %}Movie{% endblock %}
+
+{% block content %}
+{% include 'partials/header.html' %} 
+<style>
+
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main {
+    
+    max-width: 1100px;
+    margin: 20px auto;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    margin: 30px auto;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    padding: 30px;
+    
+
+}
+
+.movie-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 1000px;
+    margin: 20px auto;
+   
+}
+
+.movie-poster img {
+    width: 300px;
+    border-radius: 8px;
+}
+
+.movie-info {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    margin-left: 40px;
+    color: #333;
+}
+
+.movie-info p {
+    margin: 10px 0;
+}
+
+.movie-info strong {
+    color: #000;
+}
+
+.cast-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  margin-top: 30px;
+}
+
+.cast-member {
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.cast-member img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+}
+
+h2 {
+    text-align: center;
+    color: rgb(64, 64, 249);
+    font-family: Arial, sans-serif;
+    font-size: 2.5rem;
+   
+}
+
+.button{
+    background-color: rgb(57, 92, 234);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 1rem;
+    height: 40px;
+    width: 200px;
+    margin-bottom: 20px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cast-member:hover {
+  transform: scale(1.05);
+}
+
+.rate{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+#rate-movie {
+  margin-left: 100px;
+  margin-top: 20px;
+}
+
+</style>
+<div class="main">
+ <div class="movie-container"> 
+    
+    <div class="movie-poster">
+        <img src="{{ movie.movie_image.url }}" alt="{{ movie.title }}">
+    </div>
+    <div class="movie-info">
+        <h2>{{ movie.title }}</h2>
+        <div class="rate">
+            <div class="rating-box">
+            <p><strong>Rating:</strong> {{ rating }} <span>/10</span> ({{reviews|length}} users rated)</p>
+            </div>
+            <div id="rate-movie">
+                <a href="{% url 'add_review' movie.slug %}" style="text-decoration: none;"><button class="button">Rate Movie</button></a>
+            </div>
+        </div>
+
+        <p><strong>Genre:</strong> {{ movie.genre }}</p>
+        <p><strong>Language:</strong> {{ movie.language }}</p>
+        <p><strong>Status:</strong> {{ movie.status }}</p>
+        <p><strong>Duration:</strong> {{ movie.duration }} Minutes</p>
+        <p><strong>Release Date:</strong> {{ movie.release_date }}</p>
+        {% if movie.trailer_url %}
+            <p><strong>Trailer:</strong> <a href="{{ movie.trailer_url }}" target="_blank">Watch now</a></p>
+        {% endif %}
+        
+            <a href="{% url 'showtimes' movie.slug today|date:'Y-m-d' %}" style="text-decoration: none;"><button class="button" style="margin-top: 20px;">Book Tickets</button></a>
+        </div>
+    
+</div>
+
+        
+
+        <p><strong>About the Movie:</strong><br> {{ movie.synopsis }}</p>
+        <p><strong>Casts:</strong></p>
+        <div class="cast-section">
+
+            {% for actor in casts %}
+            <div class="cast-member">
+                <img src="{{ actor.image.url }}" alt="{{ actor.name }}">
+                <p>{{ actor.name }} as <br> {{ actor.role }}</p>
+            </div>
+            {% endfor %}
+        </div>
+<h3 style="margin: 30px 0 10px;">User Reviews</h3>
+
+<div id="review-carousel" style="position: relative; max-width: 600px; margin: 0 auto 30px;">
+    {% for review in reviews %}
+    <div class="carousel-review" style="display:block; background: white; border-radius: 12px; padding: 15px 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <p style="margin: 0; font-weight: bold; color: #333;">{{ review.user.username }}</p>
+        <p style="margin: 0;">{{ review.review_text }}</p>
+        <div style="text-align: right; font-weight: bold; font-size: 18px; color: rgb(60, 122, 239);">
+            ⭐ {{ review.rating }}/10
+        </div>
+    </div>
+    {% empty %}
+    <p>No reviews yet. Be the first to add one!</p>
+    {% endfor %}
+    {% if reviews %}
+    <span id="prev-review" style="position: absolute; left: -30px; top: 50%; color: #395cea; font-size: 22px; font-weight: bold; cursor: pointer; user-select: none;">&#60;</span>
+    <span id="next-review" style="position: absolute; right: -30px; top: 50%; color: #395cea; font-size: 22px; font-weight: bold; cursor: pointer; user-select: none;">&#62;</span>
+    {% endif %}
+</div>
+<a href="{% url 'display' %}" style="text-decoration: none;"><button type="submit" class="button">Back</button></a>
+</div>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const reviews = document.querySelectorAll('.carousel-review');
+    const nextBtn = document.getElementById('next-review');
+    const prevBtn = document.getElementById('prev-review');
+    let current = 0;
+    let intervalId = null;
+
+    function showReview(idx) {
+        reviews.forEach((div, i) => div.style.display = i === idx ? 'block' : 'none');
+    }
+
+    function nextReview() {
+        current = (current + 1) % reviews.length;
+        showReview(current);
+    }
+
+    function prevReview() {
+        current = (current - 1 + reviews.length) % reviews.length;
+        showReview(current);
+    }
+
+    if (reviews.length > 0 && nextBtn && prevBtn) {
+        showReview(current);
+
+        nextBtn.addEventListener('click', function() {
+            nextReview();
+            resetInterval();
+        });
+        prevBtn.addEventListener('click', function() {
+            prevReview();
+            resetInterval();
+        });
+
+        function startInterval() {
+            intervalId = setInterval(nextReview, 5000); // Change slide every 4 seconds
+        }
+
+        function resetInterval() {
+            clearInterval(intervalId);
+            startInterval();
+        }
+
+        startInterval();
+    }
+});
+</script> 
+{% include 'partials/footer.html' %}
+{% endblock %}
+ 
+
+

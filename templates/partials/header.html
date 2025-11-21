@@ -1,0 +1,239 @@
+<!-- Logged-in Header -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Document</title>
+<style>
+/* Global */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #121212;
+  padding: 15px 30px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #f84464;
+}
+
+.logo span {
+  margin-left: 8px;
+  font-size: 22px;
+  color: white;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.city-select {
+  background-color: #fff;
+  width: 130px;
+  height: 37px;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: #222;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.search-box {
+  flex: 1;
+  margin: 0 30px;
+  position: relative;
+}
+
+.search-box input {
+  width: 500px;
+  padding: 10px 40px 10px 15px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+
+    /* Dropdown styles */
+    .user-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .user-name {
+      cursor: pointer;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 110%;
+      background-color: white;
+      color: #333;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      min-width: 180px;
+      z-index: 1000;
+    }
+
+    .dropdown-menu li {
+      padding: 12px 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .dropdown-menu li a {
+      text-decoration: none;
+      color: #333;
+      display: block;
+    }
+
+    .dropdown-menu li:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* Show menu when hovering over entire dropdown area */
+    .user-dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    .btn{
+      background-color: white;
+      color: black;
+      padding: 10px 40px 8px 15px;
+      border-radius: 8px;
+    }
+        .user, .auth-buttons {
+      position: relative;
+    }
+
+    .user-btn {
+      background: #2c2c2c;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 36px;
+      background-color: #333;
+      border: 1px solid #555;
+      border-radius: 4px;
+      min-width: 160px;
+      z-index: 10;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown a:hover {
+      background-color: #444;
+    }
+
+    .user:hover .dropdown {
+      display: block;
+    }
+
+
+</style>
+</head>
+<body>
+    <!-- CineTickets Header -->
+    <!-- Stylish CineTickets Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">🎬 <span>CineTickets</span></div>
+        <form method="post" action="{% url 'search' %}" class="search-box" style="display: flex; gap: 10px;">
+      {% csrf_token %}
+      <input type="text" name="search_query" placeholder="Search for Movies, Events, Plays..." required
+            style="padding: 10px; border-radius: 5px; border: 1px solid #ccc;" />
+      <button type="submit" class="button-btn"
+              style="padding: 10px 16px; background-color: #007bff; color: white; border: none; border-radius: 5px;">
+        Search
+      </button>
+    </form>
+    <!-- <div class="search-box">
+  <input type="text" name="q" placeholder="Search for Movies, Events, Plays..." required />
+  <butto class="btn">Search</button>
+  </div> -->
+  </div>
+  <select class="city-select">
+      <option>Bengaluru</option>
+      <option>Hyderabad</option>
+      <option>Chennai</option>
+      <option>Mumbai</option>
+    </select>
+  
+
+{% if user.is_authenticated %}
+    <div class="user">
+      <button class="user-btn">Hi, {{ user.username }} !</button>
+      <div class="dropdown">
+        <a href="{% url 'your_orders' %}">Your Orders</a>
+        <a href="{% url 'identify' %}">Update Password</a>
+        <a href="{% url 'logout' %}">Logout</a>
+      </div>
+    </div>
+    {% else %}
+    <div class="auth-buttons">
+      <a href="{% url 'login' %}" style="color:white; text-decoration:none; margin-left: 20px;">Login / Signup</a>
+    </div>
+{% endif %}  
+</header>
+
+
+
+
+
+
+
+
+<!-- Stylish CineTickets Footer -->
+
+
+
+<script>
+function toggleDropdown() {
+  document.getElementById('dropdownMenu').classList.toggle('show');
+}
+</script>
+
+
+</body>
+</html>

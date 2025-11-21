@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% include 'partials/header.html' %}
+
+
+{% block content %}
+
+{% if movies %}
+  <div style="padding: 20px;">
+    {% for movie in movies %}
+      <div style="margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+        <strong style="font-size: medium;">Title:</strong> {{ movie.title }}<br>
+        {% if movie.movie_image %}
+          <img src="{{ movie.movie_image.url }}" alt="{{ movie.title }}" style="height: 200px;"><br>
+          <div style="margin-top: 10px; font-family: Arial, sans-serif;color: #333;">
+          <p><strong>Release Date:</strong> {{ movie.release_date }}</p>
+          <p><strong>Language:</strong> {{ movie.language }}</p>
+          <p><strong>Duration:</strong> {{ movie.duration }} minutes</p>
+          <p><strong>Genre:</strong> {{ movie.genre }}</p>
+          </div>
+
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% elif search_query %}
+  <p style="margin-left: 20px;">No movies found for "{{ search_query }}"</p>
+{% endif %}
+
+
+{% endblock %}

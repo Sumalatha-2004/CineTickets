@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+{% load static %}
+{% include 'partials/header.html' %} 
+<style>
+    .card {
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.col-md-3 {
+    display: flex;
+    flex-direction: column;
+}
+
+</style>
+
+<div class="container mt-4">
+    <h2 style="margin-bottom: 30px;">Movies</h2>
+
+    <div class="row">
+        {% for movie in movies %}
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <a href="{% url 'movie_detail' movie.slug %}" style="text-decoration: none; color: inherit;">
+                    <img src="{{ movie.movie_image.url }}" class="card-img-top" alt="{{ movie.title }}">
+                    <div class="card-body">
+                    <h5 class="card-title" style="color: rgb(81, 81, 81);">{{ movie.title }}</h5>
+                </div>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <a href="{% url 'logout' %}" style="text-decoration: none;"><button type="submit" class="button">Back</button></a>
+
+</div>
+{% include 'partials/footer.html' %} 
+{% endblock %}
+
+
